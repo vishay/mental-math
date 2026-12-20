@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Numera — Mental Math Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar" id="topbar">
+      <button class="brand" data-nav="setup" aria-label="Numera home">
+        <span class="brand-mark" aria-hidden="true">∑</span>
+        <span class="brand-name">Numera</span>
+      </button>
+
+      <nav class="nav-tabs" aria-label="Primary">
+        <button class="nav-tab is-active" data-nav="setup">Train</button>
+        <button class="nav-tab" data-nav="progress">Progress</button>
+        <button class="nav-tab" data-nav="tricks">Tricks</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btn-sound" title="Toggle sound" aria-label="Toggle sound">
+          <svg class="icon-svg" id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-svg hidden" id="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-theme" title="Toggle theme" aria-label="Toggle theme">
+          <svg class="icon-svg" id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-svg hidden" id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- ==================== VIEW: SETUP ==================== -->
+      <section class="view is-active" id="view-setup">
+        <div class="setup-hero">
+          <div class="hero-copy">
+            <h1 class="hero-title">Train faster mental math.</h1>
+            <p class="hero-subtitle">Crisp, distraction-free drills with adaptive difficulty and instant strategy shortcuts.</p>
+          </div>
+          <div class="status-strip" id="status-strip">
+            <div class="mini-stat">
+              <span class="mini-stat-label">Streak</span>
+              <span class="mini-stat-val"><span class="accent-amber" id="stat-streak">0</span><small>d</small></span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-label">Today</span>
+              <span class="mini-stat-val" id="stat-today">0</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-label">Best Sprint</span>
+              <span class="mini-stat-val" id="stat-best-sprint">—</span>
+            </div>
+            <div class="mini-stat mini-stat-level">
+              <span class="mini-stat-label" id="stat-rank">Lv 1 · Apprentice</span>
+              <div class="xp-bar"><div class="xp-fill" id="xp-fill" style="width: 0%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Workout Callout -->
+        <div class="daily-card" id="daily-card">
+          <div class="daily-info">
+            <div class="daily-badge" id="daily-badge">DAILY WORKOUT</div>
+            <div class="daily-title" id="daily-title">Today's 3-Stage Circuit</div>
+            <div class="daily-meta" id="daily-meta">18 problems · Warm-up → Core → Boss Round · +40 bonus XP</div>
+          </div>
+          <button class="btn btn-secondary" id="btn-start-daily">Start Daily</button>
+        </div>
+
+        <!-- Main Session Builder Card -->
+        <div class="card setup-card">
+          <div class="config-grid">
+            <!-- Mode -->
+            <div class="config-group">
+              <div class="config-label">Mode</div>
+              <div class="segmented" id="mode-selector">
+                <button class="seg-btn is-active" data-mode="sprint">Sprint</button>
+                <button class="seg-btn" data-mode="precision">Precision</button>
+                <button class="seg-btn" data-mode="zen">Zen</button>
+              </div>
+              <div class="sub-selector" id="sub-sprint">
+                <span class="sub-label">Time</span>
+                <button class="chip-sm" data-duration="30">30s</button>
+                <button class="chip-sm is-active" data-duration="60">60s</button>
+                <button class="chip-sm" data-duration="120">2m</button>
+              </div>
+              <div class="sub-selector hidden" id="sub-precision">
+                <span class="sub-label">Length</span>
+                <button class="chip-sm" data-count="10">10 Q</button>
+                <button class="chip-sm is-active" data-count="20">20 Q</button>
+                <button class="chip-sm" data-count="50">50 Q</button>
+              </div>
+              <div class="sub-selector hidden" id="sub-zen">
+                <span class="sub-label">Untimed · press <kbd>H</kbd> for strategy hints</span>
+              </div>
+            </div>
+
+            <!-- Difficulty -->
+            <div class="config-group">
+              <div class="config-label">
+                <span>Difficulty</span>
+                <span class="config-hint" id="adaptive-readout"></span>
+              </div>
+              <div class="pill-row" id="difficulty-selector">
+                <button class="pill" data-diff="warmup">Warm-up</button>
+                <button class="pill is-active" data-diff="steady">Steady</button>
+                <button class="pill" data-diff="sharp">Sharp</button>
+                <button class="pill" data-diff="grandmaster">Grandmaster</button>
+                <button class="pill pill-adaptive" data-diff="adaptive">Adaptive</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Operations -->
+          <div class="config-group config-ops">
+            <div class="config-label">
+              <span>Operations</span>
+              <button class="link-btn hidden" id="btn-train-weakest">Train weakest</button>
+            </div>
+            <div class="op-grid" id="ops-selector">
+              <button class="op-chip is-active" data-op="add">
+                <span class="op-sym">+</span><span class="op-name">Add</span>
+              </button>
+              <button class="op-chip is-active" data-op="sub">
+                <span class="op-sym">−</span><span class="op-name">Subtract</span>
+              </button>
+              <button class="op-chip is-active" data-op="mul">
+                <span class="op-sym">×</span><span class="op-name">Multiply</span>
+              </button>
+              <button class="op-chip is-active" data-op="div">
+                <span class="op-sym">÷</span><span class="op-name">Divide</span>
+              </button>
+              <button class="op-chip" data-op="sq">
+                <span class="op-sym">x²</span><span class="op-name">Squares</span>
+              </button>
+              <button class="op-chip" data-op="pct">
+                <span class="op-sym">%</span><span class="op-name">Percent</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Custom Range Drawer -->
+          <details class="custom-drawer" id="custom-drawer">
+            <summary class="custom-summary">
+              <span>Custom number ranges</span>
+              <label class="toggle-inline" onclick="event.stopPropagation()">
+                <input type="checkbox" id="toggle-custom" />
+                <span>Use custom</span>
+              </label>
+            </summary>
+            <div class="custom-grid">
+              <label class="field">
+                <span>Add max</span>
+                <input type="number" id="c-addMax" min="5" max="9999" value="100" />
+              </label>
+              <label class="field">
+                <span>Subtract max</span>
+                <input type="number" id="c-subMax" min="5" max="9999" value="100" />
+              </label>
+              <label class="field">
+                <span>Multiply A max</span>
+                <input type="number" id="c-mulAMax" min="3" max="199" value="12" />
+              </label>
+              <label class="field">
+                <span>Multiply B max</span>
+                <input type="number" id="c-mulBMax" min="3" max="199" value="12" />
+              </label>
+              <label class="field">
+                <span>Divisor max</span>
+                <input type="number" id="c-divMaxB" min="3" max="99" value="12" />
+              </label>
+              <label class="field">
+                <span>Quotient max</span>
+                <input type="number" id="c-divMaxQ" min="3" max="99" value="12" />
+              </label>
+              <label class="field">
+                <span>Square base max</span>
+                <input type="number" id="c-sqMax" min="5" max="99" value="20" />
+              </label>
+              <label class="field">
+                <span>Percent base max</span>
+                <input type="number" id="c-pctMaxBase" min="40" max="2000" step="20" value="400" />
+              </label>
+            </div>
+          </details>
+
+          <!-- Options & Start -->
+          <div class="setup-footer">
+            <div class="setup-toggles">
+              <label class="switch-row">
+                <input type="checkbox" id="toggle-auto-submit" checked />
+                <span>Auto-advance on match</span>
+              </label>
+              <label class="switch-row">
+                <input type="checkbox" id="toggle-keypad" />
+                <span>Show keypad</span>
+              </label>
+            </div>
+            <button class="btn btn-primary btn-lg" id="btn-start">
+              Start Session
+              <span class="btn-kbd">Space</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: ACTIVE SESSION ==================== -->
+      <section class="view" id="view-session">
+        <div class="session-hud">
+          <div class="hud-left">
+            <span class="hud-mode" id="hud-mode">Sprint</span>
+            <span class="hud-stage hidden" id="hud-stage">Warm-up</span>
+          </div>
+          <div class="hud-center">
+            <div class="hud-timer" id="hud-timer">1:00</div>
+          </div>
+          <div class="hud-right">
+            <span class="hud-pill hud-streak hidden" id="hud-streak">🔥 <span>0</span></span>
+            <span class="hud-pill" id="hud-score">0 solved</span>
+            <button class="icon-btn" id="btn-pause" title="Pause (Esc)" aria-label="Pause session">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="9" y1="5" x2="9" y2="19"></line>
+                <line x1="15" y1="5" x2="15" y2="19"></line>
+              </svg>
+            </button>
+            <button class="btn btn-ghost btn-sm" id="btn-finish-early">End</button>
+          </div>
+        </div>
+
+        <div class="progress-rail">
+          <div class="progress-rail-fill" id="session-progress" style="width: 0%"></div>
+        </div>
+
+        <div class="arena">
+          <div class="feedback-float" id="feedback-float"></div>
+          <div class="problem-display" id="problem-display">12 × 8</div>
+          <div class="answer-box" id="answer-box" role="textbox" aria-label="Your answer" tabindex="0">
+            <span class="answer-value" id="answer-value"></span>
+            <span class="answer-caret"></span>
+          </div>
+
+          <div class="arena-helpers">
+            <button class="btn btn-ghost btn-sm" id="btn-hint">Hint <kbd>H</kbd></button>
+            <button class="btn btn-ghost btn-sm" id="btn-skip">Skip <kbd>Tab</kbd></button>
+            <button class="btn btn-ghost btn-sm" id="btn-submit-manual">Enter ↵</button>
+          </div>
+
+          <div class="live-hint hidden" id="live-hint">
+            <div class="live-hint-title" id="live-hint-title"></div>
+            <div class="live-hint-steps" id="live-hint-steps"></div>
+          </div>
+
+          <!-- Hidden real input helps mobile virtual keyboards if tapped, while keypad stays crisp -->
+          <div class="keypad hidden" id="keypad" aria-label="Number keypad">
+            <button class="key-btn" data-key="7">7</button>
+            <button class="key-btn" data-key="8">8</button>
+            <button class="key-btn" data-key="9">9</button>
+            <button class="key-btn" data-key="4">4</button>
+            <button class="key-btn" data-key="5">5</button>
+            <button class="key-btn" data-key="6">6</button>
+            <button class="key-btn" data-key="1">1</button>
+            <button class="key-btn" data-key="2">2</button>
+            <button class="key-btn" data-key="3">3</button>
+            <button class="key-btn key-fn" data-key="back" aria-label="Backspace">⌫</button>
+            <button class="key-btn" data-key="0">0</button>
+            <button class="key-btn key-enter" data-key="enter" aria-label="Submit">↵</button>
+          </div>
+
+          <p class="session-tip" id="session-tip">Type digits to answer — exact matches advance automatically.</p>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div class="pause-overlay hidden" id="pause-overlay">
+          <div class="pause-card">
+            <h2>Session paused</h2>
+            <p class="muted">Take a breath. Your timer is frozen.</p>
+            <div class="pause-actions">
+              <button class="btn btn-primary" id="btn-resume">Resume</button>
+              <button class="btn btn-secondary" id="btn-pause-end">Finish &amp; Review</button>
+              <button class="btn btn-ghost" id="btn-pause-quit">Quit to Setup</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: SUMMARY ==================== -->
+      <section class="view" id="view-summary">
+        <div class="card summary-hero">
+          <div class="summary-top">
+            <div>
+              <div class="summary-eyebrow" id="sum-eyebrow">Session Complete</div>
+              <div class="summary-big">
+                <span id="sum-score">0</span>
+                <span class="summary-unit" id="sum-unit">correct</span>
+                <span class="best-badge hidden" id="sum-best-badge">New Best!</span>
+              </div>
+            </div>
+            <div class="xp-pill" id="sum-xp">+0 XP</div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-tile">
+              <span class="stat-tile-label">Accuracy</span>
+              <span class="stat-tile-val" id="sum-acc">0%</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-tile-label">Avg Time</span>
+              <span class="stat-tile-val" id="sum-avg">0.0s</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-tile-label">Pace</span>
+              <span class="stat-tile-val" id="sum-ppm">0/m</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-tile-label">Best Streak</span>
+              <span class="stat-tile-val" id="sum-streak">0</span>
+            </div>
+          </div>
+
+          <div class="summary-actions">
+            <button class="btn btn-primary" id="btn-play-again">Play Again</button>
+            <button class="btn btn-secondary hidden" id="btn-retry-missed">Retry Missed</button>
+            <button class="btn btn-ghost" id="btn-back-setup">Back to Setup</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Response Time Breakdown</h3>
+            <div class="legend">
+              <span><i class="dot dot-fast"></i>Fast</span>
+              <span><i class="dot dot-ok"></i>Steady</span>
+              <span><i class="dot dot-slow"></i>Slow</span>
+              <span><i class="dot dot-miss"></i>Missed</span>
+            </div>
+          </div>
+          <div id="sum-chart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Question Review &amp; Shortcuts</h3>
+            <div class="segmented segmented-sm" id="review-filter">
+              <button class="seg-btn is-active" data-filter="all">All</button>
+              <button class="seg-btn" data-filter="missed">Missed</button>
+              <button class="seg-btn" data-filter="slow">Slowest</button>
+            </div>
+          </div>
+          <div class="review-list" id="review-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: PROGRESS ==================== -->
+      <section class="view" id="view-progress">
+        <div class="page-head">
+          <div>
+            <h2>Your Progress</h2>
+            <p class="muted">Mastery metrics and trends saved locally in your browser.</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="btn-reset-data">Reset data</button>
+        </div>
+
+        <div class="stat-grid stat-grid-top">
+          <div class="card stat-tile">
+            <span class="stat-tile-label">Total Solved</span>
+            <span class="stat-tile-val" id="prog-total">0</span>
+          </div>
+          <div class="card stat-tile">
+            <span class="stat-tile-label">Accuracy</span>
+            <span class="stat-tile-val" id="prog-acc">0%</span>
+          </div>
+          <div class="card stat-tile">
+            <span class="stat-tile-label">Day Streak</span>
+            <span class="stat-tile-val" id="prog-streak">0d</span>
+          </div>
+          <div class="card stat-tile">
+            <span class="stat-tile-label">Best Sprint</span>
+            <span class="stat-tile-val" id="prog-best">—</span>
+          </div>
+        </div>
+
+        <div class="progress-two-col">
+          <div class="card">
+            <div class="card-head">
+              <h3>Trend Curve</h3>
+              <div class="segmented segmented-sm" id="trend-metric">
+                <button class="seg-btn is-active" data-metric="ppm">Speed (/min)</button>
+                <button class="seg-btn" data-metric="accuracy">Accuracy %</button>
+              </div>
+            </div>
+            <div id="prog-trend-chart"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Last 28 Days</h3>
+              <span class="muted small" id="prog-days-active">0 active</span>
+            </div>
+            <div id="prog-heatmap"></div>
+            <div class="heat-legend">
+              <span>Less</span>
+              <span class="heat-cell lvl-0"></span>
+              <span class="heat-cell lvl-1"></span>
+              <span class="heat-cell lvl-2"></span>
+              <span class="heat-cell lvl-3"></span>
+              <span class="heat-cell lvl-4"></span>
+              <span>More</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Operation Mastery</h3>
+            <span class="muted small">Click any skill to drill it</span>
+          </div>
+          <div class="mastery-grid" id="mastery-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Recent Sessions</h3>
+          </div>
+          <div class="history-wrap" id="history-wrap"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: TRICKS ==================== -->
+      <section class="view" id="view-tricks">
+        <div class="page-head">
+          <div>
+            <h2>Mental Math Tricks</h2>
+            <p class="muted">Core shortcuts that turn slow arithmetic into instant pattern recognition.</p>
+          </div>
+        </div>
+        <div class="tricks-grid" id="tricks-grid"></div>
+      </section>
+    </main>
+
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/hints.js"></script>
+  <script src="js/problems.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

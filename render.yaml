@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: numera-mental-math
+    runtime: static
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: true
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
