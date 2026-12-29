@@ -37,6 +37,19 @@ window.Numera = window.Numera || {};
     return out;
   }
 
+  function createEmptyMemoryStats() {
+    return {
+      digitForwardBest: 0,
+      digitReverseBest: 0,
+      patternBest: 0,
+      patternSeqBest: 0,
+      chimpBest: 0,
+      runs: 0,
+      totalXp: 0,
+      recent: []
+    };
+  }
+
   function createDefaultState() {
     return {
       version: 1,
@@ -53,6 +66,7 @@ window.Numera = window.Numera || {};
       dailyLog: {},         // 'YYYY-MM-DD' -> { solved, correct, sessions }
       dailyWorkoutDone: {}, // 'YYYY-MM-DD' -> { score, accuracy, totalMs }
       opStats: createEmptyOpStats(),
+      memoryStats: createEmptyMemoryStats(),
       sessions: []          // newest first, capped at 100
     };
   }
@@ -90,6 +104,8 @@ window.Numera = window.Numera || {};
         out.opStats[op] || {}
       );
     });
+    out.memoryStats = Object.assign(createEmptyMemoryStats(), (target && target.memoryStats) || {});
+    out.memoryStats.recent = Array.isArray(out.memoryStats.recent) ? out.memoryStats.recent : [];
     out.streak = Object.assign({ current: 0, lastDate: null }, (target && target.streak) || {});
     out.bestSprint = Object.assign({}, (target && target.bestSprint) || {});
     out.dailyLog = Object.assign({}, (target && target.dailyLog) || {});
@@ -351,6 +367,54 @@ window.Numera = window.Numera || {};
     return bestCandidate;
   }
 
+  function recordMemoryRun({ game, variant = 'default', score = 0, xpGained = 0, detail = '' }) {
+    const today = localDateKey();
+    if (!state.memoryStats) state.memoryStats = createEmptyMemoryStats();
+    const ms = state.memoryStats;
+
+    let bestKey = 'digitForwardBest';
+    if (game === 'digit' && variant === 'reverse') bestKey = 'digitReverseBest';
+    else if (game === 'digit') bestKey = 'digitForwardBest';
+    else if (game === 'pattern' && variant === 'sequence') bestKey = 'patternSeqBest';
+    else if (game === 'pattern') bestKey = 'patternBest';
+    else if (game === 'chimp') bestKey = 'chimpBest';
+
+    const prevBest = ms[bestKey] || 0;
+    const isNewBest = score > prevBest && score > 0;
+    if (score > prevBest) ms[bestKey] = score;
+
+    ms.runs = (ms.runs || 0) + 1;
+    ms.totalXp = (ms.totalXp || 0) + xpGained;
+    state.xp = (state.xp || 0) + xpGained;
+
+    if (score > 0 || xpGained > 0) {
+      touchDailyStreak();
+      const dl = state.dailyLog[today] || { solved: 0, correct: 0, sessions: 0 };
+      dl.sessions += 1;
+      dl.memoryRuns = (dl.memoryRuns || 0) + 1;
+      state.dailyLog[today] = dl;
+    }
+
+    ms.recent.unshift({
+      ts: new Date().toISOString(),
+      date: today,
+      game,
+      variant,
+      score,
+      detail,
+      xpGained
+    });
+    if (ms.recent.length > 30) ms.recent.length = 30;
+
+    save();
+    return {
+      isNewBest,
+      prevBest,
+      best: ms[bestKey],
+      xpGained
+    };
+  }
+
   function clearAllData() {
     const theme = state.settings.theme;
     const soundEnabled = state.settings.soundEnabled;
@@ -376,6 +440,7 @@ window.Numera = window.Numera || {};
     getLevelInfo,
     getRankTitle,
     recordSession,
+    recordMemoryRun,
     getTotals,
     getWeakestOp,
     clearAllData

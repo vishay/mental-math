@@ -17,6 +17,7 @@
 
       <nav class="nav-tabs" aria-label="Primary">
         <button class="nav-tab is-active" data-nav="setup">Train</button>
+        <button class="nav-tab" data-nav="memory">Memory</button>
         <button class="nav-tab" data-nav="progress">Progress</button>
         <button class="nav-tab" data-nav="tricks">Tricks</button>
       </nav>
@@ -379,6 +380,118 @@
         </div>
       </section>
 
+      <!-- ==================== VIEW: MEMORY ==================== -->
+      <section class="view" id="view-memory">
+        <div class="page-head">
+          <div>
+            <h2>Memory Lab</h2>
+            <p class="muted">Sharpen working memory, spatial recall, and focus across three classic drills.</p>
+          </div>
+        </div>
+
+        <div class="mem-stats-grid">
+          <div class="card stat-tile">
+            <span class="stat-tile-label">Digit Span Best</span>
+            <span class="stat-tile-val" id="mem-best-digit">—</span>
+            <span class="mem-stat-sub" id="mem-best-digit-sub">Fwd — · Rev —</span>
+          </div>
+          <div class="card stat-tile">
+            <span class="stat-tile-label">Pattern Grid Best</span>
+            <span class="stat-tile-val" id="mem-best-pattern">—</span>
+            <span class="mem-stat-sub" id="mem-best-pattern-sub">Cluster — · Seq —</span>
+          </div>
+          <div class="card stat-tile">
+            <span class="stat-tile-label">Chimp Test Best</span>
+            <span class="stat-tile-val" id="mem-best-chimp">—</span>
+            <span class="mem-stat-sub" id="mem-best-chimp-sub">0 total runs</span>
+          </div>
+        </div>
+
+        <!-- Setup Panel -->
+        <div class="card mem-setup-card" id="mem-setup-panel">
+          <div class="segmented" id="mem-game-selector">
+            <button class="seg-btn is-active" data-game="digit">Digit Span</button>
+            <button class="seg-btn" data-game="pattern">Pattern Grid</button>
+            <button class="seg-btn" data-game="chimp">Chimp Test</button>
+          </div>
+
+          <div class="mem-setup-top">
+            <div class="mem-game-info">
+              <h3 id="mem-game-title">Digit Span</h3>
+              <p id="mem-game-desc">Digits flash one at a time. Recall them in order — or reverse them to train working memory.</p>
+            </div>
+            <button class="btn btn-primary btn-lg" id="btn-mem-start">Start Digit Span</button>
+          </div>
+
+          <div class="mem-opts-row" id="mem-opts-digit">
+            <div class="mem-opt-group" id="mem-digit-dir">
+              <span class="sub-label">Order</span>
+              <button class="chip-sm is-active" data-dir="forward">Forward</button>
+              <button class="chip-sm" data-dir="reverse">Reverse</button>
+            </div>
+            <div class="mem-opt-group" id="mem-digit-speed">
+              <span class="sub-label">Speed</span>
+              <button class="chip-sm is-active" data-speed="steady">Steady</button>
+              <button class="chip-sm" data-speed="brisk">Brisk</button>
+              <button class="chip-sm" data-speed="flash">Flash</button>
+            </div>
+          </div>
+
+          <div class="mem-opts-row hidden" id="mem-opts-pattern">
+            <div class="mem-opt-group" id="mem-pattern-mode">
+              <span class="sub-label">Mode</span>
+              <button class="chip-sm is-active" data-pmode="cluster">Cluster</button>
+              <button class="chip-sm" data-pmode="sequence">Sequence</button>
+            </div>
+          </div>
+
+          <div class="mem-opts-row hidden" id="mem-opts-chimp">
+            <span class="sub-label">Starts at 4 numbers · 3 lives per run · tap 1 to hide the rest</span>
+          </div>
+        </div>
+
+        <!-- Active Arena Panel -->
+        <div class="card mem-arena-card hidden" id="mem-arena-panel">
+          <div class="mem-hud">
+            <div class="mem-hud-left">
+              <span class="mem-hud-title" id="mem-hud-title">Digit Span</span>
+              <span class="mem-hud-level" id="mem-hud-level">4 digits</span>
+            </div>
+            <div class="mem-hud-right">
+              <div class="mem-lives" id="mem-lives" aria-label="3 lives remaining"></div>
+              <button class="btn btn-ghost btn-sm" id="btn-mem-stop">Stop</button>
+            </div>
+          </div>
+          <div class="mem-status" id="mem-status">Watch closely…</div>
+          <div class="mem-stage" id="mem-stage"></div>
+        </div>
+
+        <!-- Summary Panel -->
+        <div class="card mem-summary-card hidden" id="mem-summary-panel">
+          <div class="mem-sum-badge" id="mem-sum-badge">RUN COMPLETE</div>
+          <div class="mem-sum-score" id="mem-sum-score">0</div>
+          <div class="mem-sum-sub" id="mem-sum-sub"></div>
+          <div class="mem-sum-grid">
+            <div class="stat-tile">
+              <span class="stat-tile-label">Rounds Cleared</span>
+              <span class="stat-tile-val" id="mem-sum-clears">0</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-tile-label">Personal Best</span>
+              <span class="stat-tile-val" id="mem-sum-best">—</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-tile-label">XP Earned</span>
+              <span class="stat-tile-val accent-teal" id="mem-sum-xp">+0</span>
+            </div>
+          </div>
+          <div class="mem-sum-actions">
+            <button class="btn btn-primary" id="btn-mem-again">Play Again</button>
+            <button class="btn btn-ghost" id="btn-mem-back">Switch Game</button>
+          </div>
+        </div>
+      </section>
+
       <!-- ==================== VIEW: PROGRESS ==================== -->
       <section class="view" id="view-progress">
         <div class="page-head">
@@ -448,6 +561,14 @@
 
         <div class="card">
           <div class="card-head">
+            <h3>Memory Lab Records</h3>
+            <button class="link-btn" data-nav="memory">Open Memory Lab</button>
+          </div>
+          <div class="mem-progress-grid" id="prog-memory-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
             <h3>Recent Sessions</h3>
           </div>
           <div class="history-wrap" id="history-wrap"></div>
@@ -474,6 +595,7 @@
   <script src="js/hints.js"></script>
   <script src="js/problems.js"></script>
   <script src="js/charts.js"></script>
+  <script src="js/memory.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

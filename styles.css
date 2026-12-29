@@ -1697,3 +1697,474 @@ button, input {
     font-size: 32px;
   }
 }
+
+/* ==================== MEMORY LAB ==================== */
+.mem-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.mem-stat-sub {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.mem-setup-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mem-setup-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.mem-game-info h3 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.mem-game-info p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 14px;
+  line-height: 1.45;
+  max-width: 560px;
+}
+
+.mem-opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.mem-opt-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mem-arena-card {
+  padding: 22px 24px 28px;
+}
+
+.mem-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mem-hud-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mem-hud-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.mem-hud-level {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+}
+
+.mem-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mem-lives {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mem-life {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.mem-life.is-full {
+  background: var(--accent);
+  transform: scale(1.05);
+}
+
+.mem-status {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin: 18px 0 14px;
+  min-height: 22px;
+  transition: color 0.15s ease;
+}
+
+.mem-status.is-ok {
+  color: var(--ok);
+}
+
+.mem-status.is-wrong {
+  color: var(--danger);
+}
+
+.mem-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 290px;
+  padding: 6px 0 4px;
+}
+
+/* Digit Span */
+.mem-digit-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.mem-digit-box {
+  width: 152px;
+  height: 152px;
+  border-radius: 26px;
+  border: 2px solid var(--border-strong);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.mem-digit-ready {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.mem-digit-char {
+  font-family: var(--font-mono);
+  font-size: 80px;
+  font-weight: 750;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.mem-digit-char.is-pop {
+  animation: memPop 0.16s ease;
+}
+
+@keyframes memPop {
+  from { opacity: 0; transform: scale(0.84); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.mem-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.mem-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition: background 0.14s ease, transform 0.14s ease;
+}
+
+.mem-dot.is-done {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.mem-dot.is-active {
+  background: var(--accent);
+  transform: scale(1.25);
+}
+
+.mem-digit-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 520px;
+}
+
+.mem-slot {
+  width: 46px;
+  height: 56px;
+  border-radius: 12px;
+  border: 2px solid var(--border-strong);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.mem-slot.is-caret {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.mem-slot.is-filled {
+  border-color: var(--ink-soft);
+  background: var(--surface);
+}
+
+.mem-slot.is-ok {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.mem-slot.is-wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.mem-slot-exp {
+  font-weight: 700;
+}
+
+.mem-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: min(260px, 100%);
+  margin-top: 6px;
+}
+
+.mem-keypad .key-btn {
+  height: 48px;
+  font-size: 19px;
+}
+
+/* Pattern Grid & Chimp Test */
+.mem-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-size, 3), 1fr);
+  gap: 10px;
+  width: min(380px, 100%);
+}
+
+.mem-grid-chimp {
+  width: min(440px, 100%);
+  gap: 9px;
+}
+
+.mem-tile {
+  aspect-ratio: 1;
+  border-radius: 14px;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: clamp(18px, 4.5vw, 24px);
+  font-weight: 750;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease, background 0.14s ease, border-color 0.14s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mem-tile:active {
+  transform: scale(0.94);
+}
+
+.mem-tile.is-lit {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  transform: scale(1.03);
+}
+
+.mem-tile.is-picked {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.mem-tile.is-wrong {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+  animation: shake 0.28s ease;
+}
+
+.mem-tile.is-missed {
+  background: var(--amber-soft);
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.mem-chimp-empty {
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background: transparent;
+}
+
+.mem-chimp-tile {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.mem-chimp-tile:hover {
+  border-color: var(--accent);
+}
+
+.mem-chimp-tile.is-concealed {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+.mem-chimp-tile.is-cleared {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Memory Summary */
+.mem-summary-card {
+  text-align: center;
+  padding: 28px 24px;
+}
+
+.mem-sum-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.mem-sum-badge.is-best {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.mem-sum-score {
+  font-size: clamp(32px, 6vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 4px;
+}
+
+.mem-sum-sub {
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin-bottom: 20px;
+}
+
+.mem-sum-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.mem-sum-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.accent-teal {
+  color: var(--accent);
+}
+
+.mem-progress-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.mem-prog-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  background: var(--bg);
+}
+
+.mem-prog-label {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.mem-prog-val {
+  font-size: 20px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.mem-prog-sub {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+@media (max-width: 640px) {
+  .mem-stats-grid,
+  .mem-sum-grid,
+  .mem-progress-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mem-slot {
+    width: 38px;
+    height: 48px;
+    font-size: 22px;
+  }
+
+  .mem-arena-card {
+    padding: 18px 14px 22px;
+  }
+}
+

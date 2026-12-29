@@ -50,6 +50,9 @@
   }
 
   function switchView(view) {
+    if (currentView === 'memory' && view !== 'memory' && N.memory) {
+      N.memory.leave();
+    }
     currentView = view;
     $$('.view').forEach((v) => v.classList.remove('is-active'));
     const target = $(`#view-${view}`);
@@ -66,6 +69,7 @@
     $('.nav-tabs').style.visibility = isSession ? 'hidden' : 'visible';
 
     if (view === 'setup') renderSetup();
+    if (view === 'memory' && N.memory) N.memory.render();
     if (view === 'progress') renderProgress();
     if (view === 'tricks') renderTricks();
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -663,9 +667,35 @@
     $('#prog-trend-chart').innerHTML = charts.renderTrendChart(st.sessions, trendMetric);
 
     // Heatmap
-    const activeDays = Object.values(st.dailyLog).filter((d) => d.solved > 0).length;
+    const activeDays = Object.values(st.dailyLog).filter((d) => (d.solved || 0) > 0 || (d.memoryRuns || 0) > 0).length;
     $('#prog-days-active').textContent = `${activeDays} active day${activeDays === 1 ? '' : 's'}`;
     $('#prog-heatmap').innerHTML = charts.renderActivityHeatmap(st.dailyLog);
+
+    // Memory Lab Records
+    const memGrid = $('#prog-memory-grid');
+    if (memGrid) {
+      const ms = st.memoryStats || {};
+      const dBest = Math.max(ms.digitForwardBest || 0, ms.digitReverseBest || 0);
+      const pBest = Math.max(ms.patternBest || 0, ms.patternSeqBest || 0);
+      const cBest = ms.chimpBest || 0;
+      memGrid.innerHTML = `
+        <div class="mem-prog-item">
+          <div class="mem-prog-label">Digit Span</div>
+          <div class="mem-prog-val">${dBest > 0 ? dBest + ' digits' : '—'}</div>
+          <div class="mem-prog-sub">Fwd ${ms.digitForwardBest || '—'} · Rev ${ms.digitReverseBest || '—'}</div>
+        </div>
+        <div class="mem-prog-item">
+          <div class="mem-prog-label">Pattern Grid</div>
+          <div class="mem-prog-val">${pBest > 0 ? pBest + ' tiles' : '—'}</div>
+          <div class="mem-prog-sub">Cluster ${ms.patternBest || '—'} · Seq ${ms.patternSeqBest || '—'}</div>
+        </div>
+        <div class="mem-prog-item">
+          <div class="mem-prog-label">Chimp Test</div>
+          <div class="mem-prog-val">${cBest > 0 ? cBest + ' nums' : '—'}</div>
+          <div class="mem-prog-sub">${ms.runs || 0} total run${ms.runs === 1 ? '' : 's'}</div>
+        </div>
+      `;
+    }
 
     // Mastery Grid
     const masteryHtml = storage.OP_LIST.map((op) => {
