@@ -257,7 +257,12 @@
 
         <div class="arena">
           <div class="feedback-float" id="feedback-float"></div>
-          <div class="problem-display" id="problem-display">12 × 8</div>
+          <div class="problem-display" id="problem-display" aria-live="polite">
+            <div class="problem-stack">
+              <span class="problem-op" aria-hidden="true"></span><span class="problem-num">12</span>
+              <span class="problem-op">×</span><span class="problem-num">8</span>
+            </div>
+          </div>
           <div class="answer-box" id="answer-box" role="textbox" aria-label="Your answer" tabindex="0">
             <span class="answer-value" id="answer-value"></span>
             <span class="answer-caret"></span>

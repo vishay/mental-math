@@ -887,18 +887,55 @@ button, input {
 }
 
 .problem-display {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   font-size: clamp(44px, 9vw, 76px);
   font-weight: 750;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
-  line-height: 1.15;
-  margin: 6px 0 22px;
+  line-height: 1.08;
+  margin: 6px 0 20px;
   text-align: center;
   transition: transform 0.14s ease, opacity 0.14s ease;
 }
 
 .problem-display.is-pop {
   transform: scale(1.04);
+}
+
+.problem-stack {
+  display: inline-grid;
+  grid-template-columns: auto minmax(2ch, auto);
+  column-gap: 0.38em;
+  row-gap: 0.06em;
+  align-items: baseline;
+  padding: 0 0.18em 0.16em;
+  border-bottom: 3.5px solid var(--border-strong);
+  min-width: 3.2em;
+}
+
+.problem-op {
+  color: var(--ink-muted);
+  font-weight: 650;
+  text-align: center;
+  user-select: none;
+}
+
+.problem-op-word {
+  font-size: 0.5em;
+  letter-spacing: 0;
+  align-self: center;
+}
+
+.problem-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.problem-single {
+  text-align: center;
+  padding: 0.12em 0;
 }
 
 .answer-box {

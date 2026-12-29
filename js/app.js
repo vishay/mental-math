@@ -327,6 +327,31 @@
     }
   }
 
+  function renderProblemDisplay(el, p) {
+    const opSymbols = { add: '+', sub: '−', mul: '×', div: '÷' };
+    if (opSymbols[p.op]) {
+      el.innerHTML =
+        `<div class="problem-stack">` +
+          `<span class="problem-op" aria-hidden="true"></span>` +
+          `<span class="problem-num">${esc(String(p.a))}</span>` +
+          `<span class="problem-op">${opSymbols[p.op]}</span>` +
+          `<span class="problem-num">${esc(String(p.b))}</span>` +
+        `</div>`;
+      return;
+    }
+    if (p.op === 'pct') {
+      el.innerHTML =
+        `<div class="problem-stack">` +
+          `<span class="problem-op" aria-hidden="true"></span>` +
+          `<span class="problem-num">${esc(String(p.a))}%</span>` +
+          `<span class="problem-op problem-op-word">of</span>` +
+          `<span class="problem-num">${esc(String(p.b))}</span>` +
+        `</div>`;
+      return;
+    }
+    el.innerHTML = `<div class="problem-single">${esc(p.display)}</div>`;
+  }
+
   function nextQuestion() {
     if (!session) return;
     let p = null;
@@ -357,7 +382,7 @@
     session.questionStart = performance.now();
 
     const pd = $('#problem-display');
-    pd.textContent = p.display;
+    renderProblemDisplay(pd, p);
     pd.classList.remove('is-pop');
     void pd.offsetWidth;
     pd.classList.add('is-pop');
